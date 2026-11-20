@@ -12,6 +12,9 @@ switch ($action) {
     case 'login':
         $usuarioController->login();
         break;
+    case 'cadastrar':
+        $usuarioController->cadastrar();
+        break;
     case 'logout':
         $usuarioController->logout();
         break; 
