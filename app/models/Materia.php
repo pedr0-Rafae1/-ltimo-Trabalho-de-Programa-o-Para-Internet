@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../Conection/database.php';
+require_once __DIR__ . '/../connection/Database.php';
 class Materia {
     private $conn;
     public function __construct(){

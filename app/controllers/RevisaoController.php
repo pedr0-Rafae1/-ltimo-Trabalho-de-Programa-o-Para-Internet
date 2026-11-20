@@ -1,19 +1,19 @@
 <?php
-require_once __DIR__ . '/../model/materia.php';
-require_once __DIR__ . '/../model/topico.php';
+require_once __DIR__ . '/../model/Materia.php';
+require_once __DIR__ . '/../model/Topico.php';
 
 class RevisaoController {
     private $materiaModel;
     private $topicoModel;
 
-    public function __construct($db) {
+    public function __construct() {
         if (session_status() === PHP_SESSION_NONE) {
             session_start();
         }
         $this->verificarAutenticacao();
         
-        $this->materiaModel = new Materia($db);
-        $this->topicoModel  = new Topico($db);
+        $this->materiaModel = new Materia();
+        $this->topicoModel  = new Topico();
     }
 
     private function verificarAutenticacao() {
