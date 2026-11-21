@@ -1,6 +1,6 @@
 <?php
-require_once __DIR__ . '/../model/Materia.php';
-require_once __DIR__ . '/../model/Topico.php';
+require_once __DIR__ . '/../models/materia.php';
+require_once __DIR__ . '/../models/topico.php';
 
 class RevisaoController {
     private $materiaModel;
@@ -10,27 +10,19 @@ class RevisaoController {
         if (session_status() === PHP_SESSION_NONE) {
             session_start();
         }
-        $this->verificarAutenticacao();
         
         $this->materiaModel = new Materia();
         $this->topicoModel  = new Topico();
     }
 
-    private function verificarAutenticacao() {
-        if (!isset($_SESSION['usuario_id'])) {
-            header('Location: index.php?rota=login');
-            exit;
-        }
-    }
-
-    public function index() {
-        $usuario_id = $_SESSION['usuario_id'];
+    public function assunto() {
+        $usuario_id = $_SESSION['id'];
         $materia_filtro = filter_input(INPUT_GET, 'materia_id', FILTER_VALIDATE_INT);
 
         $materias = $this->materiaModel->listarPorUsuario($usuario_id);
         $topicos  = $this->topicoModel->listarPorUsuario($usuario_id, $materia_filtro);
 
-        require_once __DIR__ . '/../views/revisoes/index.php';
+        require_once __DIR__ . '/../views/revisao/assunto.php';
     }
 
     public function salvarMateria() {
@@ -39,30 +31,30 @@ class RevisaoController {
             $cor  = $_POST['cor'] ?? '#007bff';
 
             if (!empty($nome)) {
-                $this->materiaModel->criar($_SESSION['usuario_id'], $nome, $cor);
+                $this->materiaModel->criar($_SESSION['id'], $nome, $cor);
             }
         }
-        header('Location: index.php?rota=revisoes');
+        header('Location: index.php?action=revisoes');
         exit;
     }
 
     public function excluirMateria() {
         $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
         if ($id) {
-            $this->materiaModel->excluir($id, $_SESSION['usuario_id']);
+            $this->materiaModel->excluir($id, $_SESSION['id']);
         }
-        header('Location: index.php?rota=revisoes');
+        header('Location: index.php?action=revisoes');
         exit;
     }
 
     public function criarTopico() {
-        $materias = $this->materiaModel->listarPorUsuario($_SESSION['usuario_id']);
-        require_once __DIR__ . '/../views/revisoes/criar.php';
+        $materias = $this->materiaModel->listarPorUsuario($_SESSION['id']);
+        require_once __DIR__ . '/../views/revisao/criar.php';
     }
 
     public function salvarTopico() {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $usuario_id  = $_SESSION['usuario_id'];
+            $usuario_id  = $_SESSION['id'];
             $materia_id  = filter_input(INPUT_POST, 'materia_id', FILTER_VALIDATE_INT);
             $titulo      = trim($_POST['titulo'] ?? '');
             $anotacoes   = trim($_POST['anotacoes'] ?? '');
@@ -72,25 +64,25 @@ class RevisaoController {
                 $this->topicoModel->criar($usuario_id, $materia_id, $titulo, $anotacoes, $data_estudo);
             }
         }
-        header('Location: index.php?rota=revisoes');
+        header('Location: index.php?action=revisoes');
         exit;
     }
 
     public function revisarTopico() {
         $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
         if ($id) {
-            $this->topicoModel->concluirEtapa($id, $_SESSION['usuario_id']);
+            $this->topicoModel->concluirEtapa($id, $_SESSION['id']);
         }
-        header('Location: index.php?rota=revisoes');
+        header('Location: index.php?action=revisoes');
         exit;
     }
 
     public function excluirTopico() {
         $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
         if ($id) {
-            $this->topicoModel->excluir($id, $_SESSION['usuario_id']);
+            $this->topicoModel->excluir($id, $_SESSION['id']);
         }
-        header('Location: index.php?rota=revisoes');
+        header('Location: index.php?action=revisoes');
         exit;
     }
 }

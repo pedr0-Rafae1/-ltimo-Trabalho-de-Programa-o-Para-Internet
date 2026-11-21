@@ -40,7 +40,7 @@
     <div class="card">
         <h3>Minhas Matérias</h3>
         
-        <form action="index.php?rota=materias_salvar" method="POST" class="form-materia">
+        <form action="index.php?action=materias_salvar" method="POST" class="form-materia">
             <input type="text" name="nome" placeholder="Nova matéria..." required>
             <input type="color" name="cor" value="#007bff" title="Cor da matéria">
             <button type="submit" class="btn btn-primary">+</button>
@@ -48,15 +48,15 @@
 
         <ul class="lista-materias">
             <li class="<?= empty($materia_filtro) ? 'ativa' : '' ?>">
-                <a href="index.php?rota=revisoes">Todas as Matérias</a>
+                <a href="index.php?action=revisoes">Todas as Matérias</a>
             </li>
             <?php foreach ($materias as $mat): ?>
                 <li class="<?= ($materia_filtro == $mat['id']) ? 'ativa' : '' ?>">
-                    <a href="index.php?rota=revisoes&materia_id=<?= $mat['id'] ?>">
+                    <a href="index.php?action=revisoes&materia_id=<?= $mat['id'] ?>">
                         <span class="bolinha" style="background: <?= htmlspecialchars($mat['cor']) ?>"></span>
                         <?= htmlspecialchars($mat['nome']) ?>
                     </a>
-                    <a href="index.php?rota=materias_excluir&id=<?= $mat['id'] ?>" 
+                    <a href="index.php?action=materias_excluir&id=<?= $mat['id'] ?>" 
                        style="color:#dc3545; flex:0;" 
                        onclick="return confirm('Excluir esta matéria e todos os seus tópicos?')">×</a>
                 </li>
@@ -68,8 +68,8 @@
         <div class="topo">
             <h2>Tópicos para Revisão</h2>
             <div>
-                <a href="index.php?rota=topicos_criar" class="btn btn-primary">+ Novo Tópico</a>
-                <a href="index.php?rota=logout" class="btn btn-danger">Sair</a>
+                <a href="index.php?action=topicos_criar" class="btn btn-primary">+ Novo Tópico</a>
+                <a href="index.php?action=logout" class="btn btn-danger">Sair</a>
             </div>
         </div>
 
@@ -120,9 +120,9 @@
                             <td><span class="badge <?= $classe ?>"><?= $situacao ?></span></td>
                             <td>
                                 <?php if ($top['status'] !== 'concluida'): ?>
-                                    <a href="index.php?rota=topicos_revisar&id=<?= $top['id'] ?>" class="btn btn-success">Revisar</a>
+                                    <a href="index.php?action=topicos_revisar&id=<?= $top['id'] ?>" class="btn btn-success">Revisar</a>
                                 <?php endif; ?>
-                                <a href="index.php?rota=topicos_excluir&id=<?= $top['id'] ?>" 
+                                <a href="index.php?action=topicos_excluir&id=<?= $top['id'] ?>" 
                                    class="btn btn-danger" 
                                    onclick="return confirm('Excluir este tópico?')">Excluir</a>
                             </td>

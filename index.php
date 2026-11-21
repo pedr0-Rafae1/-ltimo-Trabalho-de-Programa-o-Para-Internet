@@ -1,6 +1,6 @@
 <?php
-require_once __DIR__ . '/app/controllers/LoginController.php';
-require_once __DIR__ . '/app/controllers/RevisaoController.php';
+require_once __DIR__ . '/app/controllers/loginController.php';
+require_once __DIR__ . '/app/controllers/revisaoController.php';
 
 $usuarioController = new UsuarioController();
 $revisaoController = new RevisaoController();
@@ -12,7 +12,7 @@ switch ($action) {
     case 'login':
         $usuarioController->login();
         break;
-    case 'cadastrar':
+    case 'cadastro':
         $usuarioController->cadastrar();
         break;
     case 'logout':
@@ -20,7 +20,7 @@ switch ($action) {
         break; 
     case 'revisoes':
         $usuarioController->protegerPagina();
-        $revisaoController->index();
+        $revisaoController->assunto();
         break;
     case 'materias_salvar':
         $usuarioController->protegerPagina();
@@ -46,7 +46,6 @@ switch ($action) {
         $usuarioController->protegerPagina();
         $revisaoController->excluirTopico();
         break;
-
     default:
         $usuarioController->login();
         break;

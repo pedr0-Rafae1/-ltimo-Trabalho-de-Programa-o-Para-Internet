@@ -81,7 +81,7 @@ class UsuarioController {
 
     public function protegerPagina() {
         if (!isset($_SESSION['id'])) {
-            die("Você não pode acessar esta página porque não está logado.<p><a href=\"index.php?action=login\">Entrar</a></p>");
+            die("Você não pode acessar esta página porque não está logado.<p><a href=\"Index.php?action=login\">Entrar</a></p>");
         }
     }
 }

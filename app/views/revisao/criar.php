@@ -61,10 +61,10 @@
     <?php if (empty($materias)): ?>
         <div class="alerta">
             Você precisa cadastrar pelo menos uma matéria antes de criar um tópico. 
-            <a href="index.php?rota=revisoes">Voltar e criar matéria</a>
+            <a href="index.php?action=revisoes">Voltar e criar matéria</a>
         </div>
     <?php else: ?>
-        <form action="index.php?rota=topicos_salvar" method="POST">
+        <form action="index.php?action=topicos_salvar" method="POST">
             <div class="form-group">
                 <label>Matéria</label>
                 <select name="materia_id" required>
@@ -87,7 +87,7 @@
                 <textarea name="anotacoes" rows="3" placeholder="Ex: Revisar fórmulas de potência elétrica..."></textarea>
             </div>
             <button type="submit">Salvar Tópico</button>
-            <a href="index.php?rota=revisoes">Cancelar</a>
+            <a href="index.php?action=revisoes">Cancelar</a>
         </form>
     <?php endif; ?>
 </div>
