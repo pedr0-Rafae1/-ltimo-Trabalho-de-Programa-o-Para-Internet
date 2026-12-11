@@ -5,32 +5,162 @@
     <meta charset="UTF-8">
     <title>Sistema de Revisões</title>
     <style>
-        body { font-family: Arial, sans-serif; background: #f4f6f9; margin: 0; padding: 20px; }
-        .layout { max-width: 1150px; margin: auto; display: grid; grid-template-columns: 280px 1fr; gap: 20px; }
-        .card { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.08); }
-        .topo { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-        .btn { padding: 8px 12px; text-decoration: none; border-radius: 4px; color: #fff; font-size: 13px; border: none; cursor: pointer; display: inline-block; }
-        .btn-primary { background: #007bff; }
-        .btn-success { background: #28a745; }
-        .btn-danger { background: #dc3545; }
-        
-        .lista-materias { list-style: none; padding: 0; margin: 15px 0; }
-        .lista-materias li { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; border-radius: 5px; margin-bottom: 6px; background: #f8f9fa; }
-        .lista-materias li.ativa { background: #e2e6ea; font-weight: bold; }
-        .lista-materias a { text-decoration: none; color: #333; display: flex; align-items: center; gap: 8px; flex: 1; }
-        .bolinha { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
-        .form-materia { display: flex; gap: 6px; margin-top: 10px; }
-        .form-materia input[type="text"] { flex: 1; padding: 7px; border: 1px solid #ccc; border-radius: 4px; }
-        .form-materia input[type="color"] { width: 34px; height: 34px; border: none; padding: 0; cursor: pointer; }
+        body { 
+            font-family: Arial, sans-serif; 
+            background: #f4f6f9; 
+            margin: 0; 
+            padding: 20px; 
+        }
 
-        table { width: 100%; border-collapse: collapse; }
-        th, td { padding: 12px; border-bottom: 1px solid #eee; text-align: left; }
-        .tag-materia { color: #fff; padding: 3px 8px; border-radius: 4px; font-size: 12px; font-weight: bold; }
-        .badge { padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: bold; }
-        .atrasada { background: #f8d7da; color: #721c24; }
-        .hoje { background: #fff3cd; color: #856404; }
-        .futura { background: #d1ecf1; color: #0c5460; }
-        .concluida { background: #d4edda; color: #155724; }
+        .layout { 
+            max-width: 1150px; 
+            margin: auto; 
+            display: grid; 
+            grid-template-columns: 280px 1fr; 
+            gap: 20px; 
+        }
+
+        .card { 
+            background: #fff; 
+            padding: 20px; 
+            border-radius: 8px; 
+            box-shadow: 0 2px 5px rgba(0,0,0,0.08); 
+        }
+
+        .topo { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 20px; 
+        }
+
+        .btn { 
+            padding: 8px 12px; 
+            text-decoration: none; 
+            border-radius: 4px; 
+            color: #fff; 
+            font-size: 13px; 
+            border: none; 
+            cursor: pointer; 
+            display: inline-block; 
+        }
+
+        .btn-primary { 
+            background: #007bff; 
+        }
+
+        .btn-success { 
+            background: #28a745; 
+        }
+
+        .btn-danger { 
+            background: #dc3545; 
+        }
+        
+        .lista-materias { 
+            list-style: none; 
+            padding: 0; 
+            margin: 15px 0; 
+        }
+
+        .lista-materias li { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 8px 10px; 
+            border-radius: 5px; 
+            margin-bottom: 6px; 
+            background: #f8f9fa; 
+        }
+
+        .lista-materias li.ativa { 
+            background: #e2e6ea; 
+            font-weight: bold; 
+        }
+
+        .lista-materias a { 
+            text-decoration: none; 
+            color: #333; 
+            display: flex; 
+            align-items: center; 
+            gap: 8px; 
+            flex: 1; 
+        }
+
+        .bolinha { 
+            width: 12px; 
+            height: 12px; 
+            border-radius: 50%; 
+            display: inline-block;
+        }
+
+        .form-materia { 
+            display: flex; 
+            gap: 6px; 
+            margin-top: 10px; 
+        }
+
+        .form-materia input[type="text"] { 
+            flex: 1; 
+            padding: 7px; 
+            border: 1px solid #ccc; 
+            border-radius: 4px; 
+        }
+
+        .form-materia input[type="color"] { 
+            width: 34px; 
+            height: 34px; 
+            border: none; 
+            padding: 0; 
+            cursor: pointer; 
+        }
+
+        table { 
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td { 
+            padding: 12px; 
+            border-bottom: 1px solid #eee; 
+            text-align: left; 
+        }
+
+        .tag-materia { 
+            color: #fff; 
+            padding: 3px 8px; 
+            border-radius: 4px; 
+            font-size: 12px; 
+            font-weight: bold; 
+        }
+        
+        .badge { 
+            padding: 4px 8px; 
+            border-radius: 4px; 
+            font-size: 12px; 
+            font-weight: bold; 
+        }
+
+        .atrasada { 
+            background: #f8d7da; 
+            color: #721c24; 
+        }
+
+        .hoje { 
+            background: #fff3cd; 
+            color: #856404; 
+        }
+
+        .futura {
+             background: #d1ecf1; 
+             color: #0c5460; 
+        }
+
+        .concluida { 
+            background: #d4edda; 
+            color: #155724; 
+        }
+
     </style>
 </head>
 <body>

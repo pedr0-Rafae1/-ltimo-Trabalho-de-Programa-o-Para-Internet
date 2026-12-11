@@ -14,6 +14,7 @@
             min-height: 100vh; 
             margin: 0; 
         }
+
         .card { 
             background: #fff; 
             padding: 30px; 
@@ -22,21 +23,25 @@
             width: 100%; 
             max-width: 380px; 
         }
+
         h1 { 
             margin-top: 0; 
             font-size: 22px; 
             text-align: center; 
             color: #333; 
         }
+
         .form-group { 
             margin-bottom: 15px; 
         }
+
         label { 
             display: block; 
             margin-bottom: 5px; 
             font-weight: bold; 
             font-size: 14px; 
         }
+
         input { 
             width: 100%; 
             padding: 10px; 
@@ -44,6 +49,7 @@
             border-radius: 4px; 
             box-sizing: border-box; 
         }
+
         button { 
             width: 100%; 
             padding: 10px; 
@@ -54,9 +60,11 @@
             font-size: 15px; 
             cursor: pointer; 
         }
+
         button:hover { 
             background: #0069d9; 
         }
+
         .erro { 
             background: #f8d7da; 
             color: #721c24; 
@@ -65,6 +73,7 @@
             margin-bottom: 15px; 
             font-size: 14px; 
         }
+
         .sucesso { 
             background: #d4edda; 
             color: #155724; 
@@ -73,11 +82,13 @@
             margin-bottom: 15px; 
             font-size: 14px; 
         }
+
         .link-rodape { 
             text-align: center;
             margin-top: 15px; 
             font-size: 14px; 
         }
+        
         .link-rodape a { 
             color: #007bff; 
             text-decoration: none; 
