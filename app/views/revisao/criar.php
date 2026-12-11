@@ -9,6 +9,7 @@
             background: #f4f6f9; 
             padding: 20px; 
         }
+        
         .container {
              max-width: 500px; 
              margin: auto; 
@@ -17,14 +18,17 @@
              border-radius: 8px; 
              box-shadow: 0 2px 5px rgba(0,0,0,0.1); 
         }
+
         .form-group {
              margin-bottom: 15px; 
         }
+
         label { 
             display: block; 
             margin-bottom: 5px; 
             font-weight: bold; 
         }
+
         input, select, textarea { 
             width: 100%; 
             padding: 10px; 
@@ -32,6 +36,7 @@
             border-radius: 4px; 
             box-sizing: border-box; 
         }
+
         button { 
             background: #28a745; 
             color: #fff; 
@@ -40,11 +45,13 @@
             border-radius: 4px; 
             cursor: pointer; 
         }
+
         a { 
             margin-left: 10px; 
             color: #555; 
             text-decoration: none; 
         }
+
         .alerta { 
             background: #fff3cd; 
             color: #856404; 
@@ -52,6 +59,7 @@
             border-radius: 4px; 
             margin-bottom: 15px; 
         }
+
     </style>
 </head>
 <body>
